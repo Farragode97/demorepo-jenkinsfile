@@ -19,7 +19,7 @@ pipeline {
                         sh 'mn test'  //risky code that may fail
                         success = true //if code executes succesfully, set success to true and exit loop
                     }
-                    catch(Expression e){
+                    catch(Exception e){
                         retries++
                         if(retries < maxRetries){
                             println("Retry ${retries} failed. waiting before next retry...")
